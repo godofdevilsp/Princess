@@ -1,0 +1,367 @@
+<!DOCTYPE html>    
+<html lang="en">    
+<head>    
+<meta charset="UTF-8">    
+<title>Happy Birthday Pavithra ❤️</title>    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>    
+    
+<style>    
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}    
+    
+body{    
+  background:linear-gradient(135deg,#ff5f9e,#ffb6c1);    
+  min-height:100vh;    
+  overflow-x:hidden;    
+  color:#fff;    
+  text-align:center;    
+}    
+    
+/* Fireworks */    
+#fireworkCanvas{    
+  position:fixed;    
+  inset:0;    
+  z-index:0;    
+  pointer-events:none;    
+}    
+    
+/* Sections */    
+section{    
+  position:relative;    
+  z-index:1;    
+  min-height:100vh;    
+  display:flex;    
+  flex-direction:column;    
+  justify-content:center;    
+  align-items:center;    
+  padding:20px;    
+}    
+    
+h1{font-size:2.6em;text-shadow:0 0 15px rgba(255,255,255,.8)}    
+p{font-size:1.2em;max-width:800px;margin-top:15px;line-height:1.7}    
+    
+#typing{font-size:1.4em;margin-top:20px}    
+    
+.countdown span{    
+  font-size:1.2em;    
+  margin:8px;    
+  display:inline-block;    
+}    
+    
+/* Instruction Animation */
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+.tap-hint {
+  font-size: 16px;
+  font-weight: normal;
+  margin-top: 8px;
+  animation: pulse 2s infinite;
+}
+
+/* Hearts */    
+.heart{    
+  position:fixed;    
+  color:red;    
+  font-size:20px;    
+  animation:float 4s linear forwards;    
+}    
+@keyframes float{    
+  from{transform:translateY(0);opacity:1}    
+  to{transform:translateY(-150px);opacity:0}    
+}    
+    
+/* Balloons */    
+.balloon{    
+  position:fixed;    
+  bottom:-100px;    
+  font-size:30px;    
+  animation:rise 10s linear infinite;    
+}    
+@keyframes rise{    
+  to{transform:translateY(-120vh)}    
+}    
+    
+/* Wishes box */    
+.wishes{    
+  background:rgba(255,255,255,0.15);    
+  padding:25px;    
+  border-radius:20px;    
+  margin-top:25px;    
+  backdrop-filter:blur(6px);    
+}    
+</style>    
+</head>    
+    
+<body>    
+    
+<canvas id="fireworkCanvas"></canvas>    
+    
+<section>    
+  <h1>Happy Birthday Pavithra ❤️</h1>    
+  <div id="typing"></div>    
+  <div class="countdown" id="countdown"></div>    
+</section>    
+    
+<section>    
+  <div id="cakeSection" style="width:100%;height:650px;position:relative;">    
+    <div id="wishText" style="    
+        position:absolute;    
+        top:25px;    
+        width:100%;    
+        text-align:center;    
+        font-weight:bold;    
+        color:#fff;    
+        z-index:2;">    
+        <div style="font-size:30px;">Make a Wish… 🎂</div>
+        <div class="tap-hint">(Tap the cake to blow out the candles)</div>
+    </div>    
+    <div id="cakeContainer" style="width:100%;height:100%;cursor:pointer;"></div>    
+  </div>    
+</section>    
+    
+<section>    
+  <h1>Wishes for You 💖</h1>    
+  <div class="wishes">    
+    <p>    
+குன்றாத பொலிவும், குறையாத புன்னகையும் கொண்டு, மண்ணுலகில் பூத்த மலரே!<br><br>    
+கண்ணேறு படாத ஓவியமாய், காண்பவர் வியக்கும் காவியமாய்,      
+மயிலின் நளினமும், வான்முகிலின் மென்மையும் உன் எழிலுக்குத் தோரணம் கட்டட்டும்!<br><br>    
+அகத்தின் அழகே முகத்தின் ஒளியாய் வீச,      
+இந்த நாள் போல் என்றும் நீ பொலிவுடன் திகழ வாழ்த்துகிறேன்.      
+இனிய பிறந்தநாள் வாழ்த்துகள்!    
+    </p>    
+    
+    
+    
+    <p style="margin-top:25px">    
+On this day the world grew brighter,  
+When a girl with a gentle heart arrived—  
+May the sun always warm your path,  
+And stars light your dreams tonight.
+
+May kindness follow like a faithful friend,  
+And joy bloom softly in your soul;  
+May every hope take flight on wings,  
+And love make your story whole.
+
+Another year, a lovely page—  
+You write with grace, with light, with care.  
+Happy Birthday, beautiful girl,  
+May your life be a poem, sweet and rare. 💐🌸. 💗.<br><br>    
+Stay happy, stay blessed with your pure heart.<br><br>    
+<b>Happy Birthday, Pavithra!</b>    
+    </p>    
+  </div>    
+</section>    
+    
+<section>    
+  <h1>Your Beautiful Journey 🌸</h1>    
+  <p id="ageResult"></p>    
+</section>    
+    
+<script>    
+    
+/* Typing Effect */    
+const typing=document.getElementById("typing");    
+const countdown=document.getElementById("countdown");    
+const ageResult=document.getElementById("ageResult");    
+    
+const text="Dear Pavithra, today the world became brighter because you were born… ❤️";    
+let i=0;    
+(function type(){    
+  if(i<text.length){    
+    typing.innerHTML+=text.charAt(i++);    
+    setTimeout(type,80);    
+  }    
+})();    
+    
+/* Countdown */    
+const target=new Date("2026-02-16T00:00:00");    
+setInterval(()=>{    
+  const now=new Date();    
+  const diff=target-now;    
+  if(diff<=0){ countdown.innerHTML="🎉 IT'S YOUR DAY 🎉"; return; }    
+  const d=Math.floor(diff/86400000);    
+  const h=Math.floor(diff/3600000)%24;    
+  const m=Math.floor(diff/60000)%60;    
+  const s=Math.floor(diff/1000)%60;    
+  countdown.innerHTML=`<span>${d} Days</span><span>${h} Hrs</span><span>${m} Min</span><span>${s} Sec</span>`;    
+},1000);    
+    
+/* Hearts on Click */    
+document.addEventListener("click",e=>{    
+  if(e.target.closest('#cakeContainer')) return; // Avoid double triggers on cake
+  const h=document.createElement("div");    
+  h.className="heart";    
+  h.innerHTML="❤️";    
+  h.style.left=e.clientX+"px";    
+  h.style.top=e.clientY+"px";    
+  document.body.appendChild(h);    
+  setTimeout(()=>h.remove(),4000);    
+});    
+    
+/* Floating Balloons */    
+setInterval(()=>{    
+  const b=document.createElement("div");    
+  b.className="balloon";    
+  b.innerHTML="🎈";    
+  b.style.left=Math.random()*100+"vw";    
+  document.body.appendChild(b);    
+  setTimeout(()=>b.remove(),10000);    
+},1500);    
+    
+/* Age Logic */    
+const birth=new Date("2003-02-16");    
+const today=new Date();    
+const days=Math.floor((today-birth)/86400000);    
+const weeks=Math.floor(days/7);    
+const months=Math.floor(days/30.44);    
+const years=Math.floor(months/12);    
+ageResult.innerHTML=`✨ ${years} Years • ${months} Months • ${weeks} Weeks • ${days} Days ✨`;    
+    
+/* ================= 2D FIREWORKS ================= */    
+const canvas=document.getElementById('fireworkCanvas');    
+const ctx=canvas.getContext('2d');    
+function resizeCanvas(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }    
+window.addEventListener('resize',resizeCanvas);    
+resizeCanvas();    
+    
+class Particle{    
+  constructor(x,y,color,velocity){    
+    this.x=x;this.y=y;this.color=color;this.velocity=velocity;    
+    this.alpha=1;this.friction=0.95;this.gravity=0.15;    
+  }    
+  draw(){    
+    ctx.save(); ctx.globalAlpha=this.alpha; ctx.beginPath();    
+    ctx.arc(this.x,this.y,2,0,Math.PI*2); ctx.fillStyle=this.color; ctx.fill(); ctx.restore();    
+  }    
+  update(){    
+    this.velocity.x*=this.friction; this.velocity.y*=this.friction; this.velocity.y+=this.gravity;    
+    this.x+=this.velocity.x; this.y+=this.velocity.y; this.alpha-=0.01;    
+  }    
+}    
+let particles=[];    
+function createFirework(x,y){    
+  const count=60; const hue=Math.random()*360; const color=`hsl(${hue},100%,60%)`;    
+  for(let i=0;i<count;i++){    
+    const angle=(Math.PI*2/count)*i; const speed=Math.random()*5+2;    
+    particles.push(new Particle(x,y,color,{x:Math.cos(angle)*speed,y:Math.sin(angle)*speed}));    
+  }    
+}    
+function birthdayFireworks(){    
+  for(let i=0;i<6;i++){ createFirework(Math.random()*canvas.width,Math.random()*canvas.height*0.6); }    
+}    
+function animateFireworks(){    
+  ctx.fillStyle='rgba(0,0,0,0.08)'; ctx.fillRect(0,0,canvas.width,canvas.height);    
+  particles=particles.filter(p=>p.alpha>0); particles.forEach(p=>{p.update();p.draw();});    
+  requestAnimationFrame(animateFireworks);    
+}    
+animateFireworks();    
+setInterval(birthdayFireworks, 2000);    
+    
+/* ================= 3D DECORATED STRAWBERRY CAKE ================= */    
+const container3D=document.getElementById("cakeContainer");    
+const wishText3D=document.getElementById("wishText");    
+const scene=new THREE.Scene();    
+const camera=new THREE.PerspectiveCamera(45,container3D.clientWidth/container3D.clientHeight,0.1,1000);    
+camera.position.set(0,6,11); camera.lookAt(0,2,0);    
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});    
+renderer.setSize(container3D.clientWidth,container3D.clientHeight);    
+renderer.shadowMap.enabled = true; renderer.setClearColor(0x000000,0);    
+container3D.appendChild(renderer.domElement);    
+    
+scene.add(new THREE.AmbientLight(0xffffff,0.6));    
+const keyLight=new THREE.DirectionalLight(0xffffff,1);    
+keyLight.position.set(5,10,7); keyLight.castShadow = true; scene.add(keyLight);    
+const rimLight = new THREE.DirectionalLight(0xffffff,0.5); rimLight.position.set(-5,6,-5); scene.add(rimLight);    
+    
+const pinkMat=new THREE.MeshStandardMaterial({color:0xf8b6c1,roughness:0.35});    
+const creamMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.25});    
+const strawberryMat = new THREE.MeshStandardMaterial({color:0xd61c1c, roughness:0.6});    
+const leafMat = new THREE.MeshStandardMaterial({color:0x2e8b57, roughness:0.6});    
+const smokeMat=new THREE.MeshBasicMaterial({color:0xaaaaaa,transparent:true,opacity:0.6});    
+    
+const cake=new THREE.Group(); scene.add(cake);    
+    
+function createTier(radius,height,y){    
+  const mesh=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,height,64),pinkMat);    
+  mesh.position.y=y; mesh.castShadow = true; mesh.receiveShadow = true; cake.add(mesh);    
+  createCreamBorder(radius, height, y);    
+}    
+function createCreamBorder(radius,height,y){    
+  const count = 40;    
+  for(let i=0;i<count;i++){    
+    const angle = (i/count)*Math.PI*2; const x = Math.cos(angle)*radius; const z = Math.sin(angle)*radius;    
+    const swirl = new THREE.Mesh(new THREE.TorusGeometry(0.12,0.05,12,20), creamMat);    
+    swirl.position.set(x, y+height/2, z); swirl.rotation.x = Math.PI/2; swirl.lookAt(0,y,0); cake.add(swirl);    
+  }    
+}    
+function createStrawberry(x,y,z,scale=1){    
+  const group = new THREE.Group();    
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.35*scale,32,32), strawberryMat);    
+  body.scale.y = 1.3;    
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.25*scale,0.4*scale,32), strawberryMat);    
+  tip.position.y = -0.35*scale;    
+  for(let i=0;i<6;i++){    
+    const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.15*scale,0.4*scale,16), leafMat);    
+    leaf.position.y = 0.4*scale; leaf.rotation.x = Math.PI; leaf.rotation.z = (i/6)*Math.PI*2; group.add(leaf);    
+  }    
+  group.add(body, tip); group.position.set(x,y,z); cake.add(group);    
+}    
+    
+createTier(2.5,1.3,0.7); createTier(2,1.1,2); createTier(1.4,0.9,3.1);    
+for(let i=0;i<8;i++){ const angle=(i/8)*Math.PI*2; createStrawberry(Math.cos(angle)*0.75,3.75,Math.sin(angle)*0.75,0.5); }    
+for(let i=0;i<12;i++){ const angle=(i/12)*Math.PI*2; createStrawberry(Math.cos(angle)*1.7,2.4,Math.sin(angle)*1.7,0.7); }    
+    
+const plate=new THREE.Mesh(new THREE.CylinderGeometry(3,3,0.4,64), new THREE.MeshStandardMaterial({color:0xffffff}));    
+plate.position.y=0.2; plate.receiveShadow = true; scene.add(plate);    
+    
+const candles=[]; const smokeParticles=[];    
+for(let i=-1;i<=1;i++){    
+  const group=new THREE.Group();    
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.6),creamMat);    
+  const flame=new THREE.Mesh(new THREE.SphereGeometry(0.12,16,16), new THREE.MeshBasicMaterial({color:0xffaa00}));    
+  flame.position.y=0.4; const flameLight=new THREE.PointLight(0xffaa00,1.5,4);    
+  flameLight.position.copy(flame.position); group.add(body,flame,flameLight);    
+  group.position.set(i*0.4,4.2,0); cake.add(group);    
+  candles.push({flame,flameLight,pos:group.position});    
+}    
+    
+function createSmoke(pos){    
+  for(let i=0;i<20;i++){    
+    const smoke=new THREE.Mesh(new THREE.SphereGeometry(0.08,8,8),smokeMat.clone());    
+    smoke.position.set(pos.x,pos.y+0.4,pos.z); smoke.userData={velocity:0.01+Math.random()*0.02};    
+    scene.add(smoke); smokeParticles.push(smoke);    
+  }    
+}    
+    
+let blown=false;    
+container3D.addEventListener("click",()=>{    
+  if(blown) return;    
+  candles.forEach(c=>{ c.flame.visible=false; c.flameLight.visible=false; createSmoke(c.pos); });    
+  wishText3D.innerHTML = "<div style='font-size:30px;'>Wish Made 🎉</div>";    
+  blown=true; birthdayFireworks();    
+});    
+    
+function animate3D(){    
+  requestAnimationFrame(animate3D);    
+  if(!blown){ candles.forEach(c=>{ c.flame.scale.y=1+Math.random()*0.3; }); }    
+  smokeParticles.forEach((s,i)=>{    
+    s.position.y+=s.userData.velocity; s.material.opacity-=0.01; s.scale.multiplyScalar(1.01);    
+    if(s.material.opacity<=0){ scene.remove(s); smokeParticles.splice(i,1); }    
+  });    
+  renderer.render(scene,camera);    
+}    
+animate3D();    
+window.addEventListener("resize",()=>{    
+  camera.aspect=container3D.clientWidth/container3D.clientHeight; camera.updateProjectionMatrix();    
+  renderer.setSize(container3D.clientWidth,container3D.clientHeight);    
+});    
+    
+</script>    
+</body>    
+</html>
